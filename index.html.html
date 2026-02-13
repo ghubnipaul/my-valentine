@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Message</title>
+
+<style>
+body {
+    background-color: #ffebee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* Envelope animation */
+@keyframes pounding {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.container {
+    text-align: center;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 180px;
+    height: 130px;
+    background-color: #ff5252;
+    margin: 0 auto;
+    animation: pounding 1.2s infinite;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.envelope-top {
+    position: absolute;
+    top: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 70px solid #d32f2f;
+}
+
+.letter {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    width: 170px;
+    height: 120px;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+}
+
+/* Main card */
+#main-card {
+    display: none;
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.button-group {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#yesBtn {
+    background-color: #4caf50;
+    color: white;
+}
+
+#noBtn {
+    background-color: #f44336;
+    color: white;
+}
+
+h1 {
+    color: #d32f2f;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="envelopeContainer">
+    <div class="envelope-wrapper">
+        <div class="envelope-top"></div>
+        <div class="letter">🌻🌹</div>
+    </div>
+    <p style="margin-top: 30px; color: #d32f2f; font-weight: bold;">
+        PINDOT MO TO DALI
+    </p>
+</div>
+
+<div id="main-card">
+    <div style="font-size:50px;">🌻🌹</div>
+    <h1>Will you be my Valentine? 🥺</h1>
+
+    <div class="button-group">
+        <button id="yesBtn" class="btn">YES</button>
+        <button id="noBtn" class="btn">NO</button>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const envelope = document.getElementById("envelopeContainer");
+    const mainCard = document.getElementById("main-card");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Open envelope
+    envelope.addEventListener("click", function() {
+        envelope.style.display = "none";
+        mainCard.style.display = "block";
+    });
+
+    // Move NO button + grow YES
+    noBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        noBtn.style.position = "fixed";
+
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+
+        let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+        yesBtn.style.fontSize = (currentSize + 5) + "px";
+        yesBtn.style.padding = "15px 35px";
+    });
+
+    // YES button
+    yesBtn.addEventListener("click", function() {
+        document.body.innerHTML = `
+            <div style="text-align:center;padding:40px;">
+                <h1 style="font-size:3rem;color:#d32f2f;">🌻❤️🌹</h1>
+                <h2 style="color:#d32f2f;">WALA KA NANG TAKAS 😜</h2>
+                <p style="font-size:1.2rem;">SEE YOU SA FEBRUARY 14 LOVE!! 🥰</p>
+            </div>
+        `;
+        document.body.style.backgroundColor = "#ffcdd2";
+    });
+
+});
+</script>
+
+</body>
+</html>
